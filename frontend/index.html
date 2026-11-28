@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bijli Bill Explainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <div>
+          <h1 id="app-title">Bijli Bill Explainer</h1>
+          <p class="subtitle" id="app-subtitle">Clear electricity bill explanations in plain words</p>
+        </div>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language selection">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Status / Error Banner -->
+      <div id="global-alert" class="alert alert-error hidden" role="alert"></div>
+
+      <!-- VIEW 1: HOME -->
+      <section id="view-home" class="view active" aria-labelledby="home-heading">
+        <div class="card privacy-card">
+          <strong id="privacy-title">Privacy First — Zero Personal Data</strong>
+          <p id="privacy-body">
+            We never ask for, extract, or store your name, address, consumer number, meter number, or phone number. Only printed bill figures are used.
+          </p>
+        </div>
+
+        <div class="card hero-card">
+          <h2 id="home-heading">Understand why your bill changed</h2>
+          <p id="home-desc">
+            Enter your bill numbers or try our 4-month synthetic sample history to see unit changes, daily usage, and a plain breakdown.
+          </p>
+
+          <ol class="how-it-works" aria-label="How it works">
+            <li class="how-step">
+              <span class="step-num">1</span>
+              <span class="step-text" id="how-step-1">Enter or upload</span>
+            </li>
+            <li class="how-step">
+              <span class="step-num">2</span>
+              <span class="step-text" id="how-step-2">Review</span>
+            </li>
+            <li class="how-step">
+              <span class="step-num">3</span>
+              <span class="step-text" id="how-step-3">Explain</span>
+            </li>
+          </ol>
+
+          <div class="sample-preview-card" aria-label="Sample 4-month electricity bill totals chart">
+            <div class="sample-preview-head">
+              <span class="sample-pill" id="sample-preview-pill">SAMPLE</span>
+              <span class="sample-preview-title" id="sample-preview-title">4-Month Household Bill Totals (₹)</span>
+            </div>
+            <svg class="sample-chart" viewBox="0 0 320 128" role="img" aria-label="Bar chart showing Jul 1350, Aug 2100, Sep 1720, Oct 1830 rupees">
+              <line x1="16" y1="100" x2="304" y2="100" stroke="#E5D5A5" stroke-width="1.5" />
+              <!-- Jul: 1350 (height ~45) -->
+              <rect x="30" y="55" width="44" height="45" rx="4" fill="#F5A623" />
+              <text x="52" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2000">₹1,350</text>
+              <text x="52" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#5C4600">Jul</text>
+              <!-- Aug: 2100 (height ~70) -->
+              <rect x="102" y="30" width="44" height="70" rx="4" fill="#E08E0B" />
+              <text x="124" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2000">₹2,100</text>
+              <text x="124" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#5C4600">Aug</text>
+              <!-- Sep: 1720 (height ~57) -->
+              <rect x="174" y="43" width="44" height="57" rx="4" fill="#F5A623" />
+              <text x="196" y="37" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2000">₹1,720</text>
+              <text x="196" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#5C4600">Sep</text>
+              <!-- Oct: 1830 (height ~61) -->
+              <rect x="246" y="39" width="44" height="61" rx="4" fill="#F5A623" />
+              <text x="268" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2000">₹1,830</text>
+              <text x="268" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#5C4600">Oct</text>
+            </svg>
+          </div>
+
+          <div class="action-stack">
+            <button type="button" id="btn-try-sample" class="btn btn-primary">
+              Try Sample Bills (4 Months)
+            </button>
+            <button type="button" id="btn-upload-photo" class="btn btn-secondary">
+              Upload Bill Photo (JPEG / PNG)
+            </button>
+            <input type="file" id="bill-photo-input" accept="image/jpeg,image/png" class="sr-only-file" />
+            <div id="multipage-upload-box" class="multipage-box">
+              <p class="multipage-title" id="multipage-heading">Multi-page bill? Upload up to 3 pages (JPEG / PNG)</p>
+              <div class="page-slots">
+                <div class="page-slot">
+                  <label for="bill-photo-page-1" id="lbl-page-1">Page 1</label>
+                  <input type="file" id="bill-photo-page-1" accept="image/jpeg,image/png" class="page-file-input" />
+                </div>
+                <div class="page-slot">
+                  <label for="bill-photo-page-2" id="lbl-page-2">Page 2</label>
+                  <input type="file" id="bill-photo-page-2" accept="image/jpeg,image/png" class="page-file-input" />
+                </div>
+                <div class="page-slot">
+                  <label for="bill-photo-page-3" id="lbl-page-3">Page 3</label>
+                  <input type="file" id="bill-photo-page-3" accept="image/jpeg,image/png" class="page-file-input" />
+                </div>
+              </div>
+              <button type="button" id="btn-extract-pages" class="btn btn-secondary">
+                Extract Bill Pages (1–3)
+              </button>
+            </div>
+            <button type="button" id="btn-enter-manual" class="btn btn-secondary">
+              Enter Bill Manually
+            </button>
+          </div>
+          <div id="upload-status" class="alert alert-info hidden" role="status"></div>
+          <p class="hint-text" id="upload-hint">
+            Photos are resized locally to 1600px JPEG, kept private, and auto-deleted after 1 day. Personal details are never stored.
+          </p>
+        </div>
+
+        <details class="card config-details hidden">
+          <summary id="api-config-summary">Backend API Connection (for deployed environment)</summary>
+          <div class="form-group">
+            <label for="api-base-url" id="api-url-label">API Endpoint URL</label>
+            <input
+              type="url"
+              id="api-base-url"
+              placeholder="https://xxxxxxxx.execute-api.ap-south-1.amazonaws.com"
+            />
+            <button type="button" id="btn-save-api-url" class="btn btn-secondary">Save API URL</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- VIEW 2: MANUAL ENTRY -->
+      <section id="view-manual" class="view" aria-labelledby="manual-heading">
+        <div class="view-header">
+          <button type="button" class="btn btn-ghost btn-back" data-target="view-home" id="btn-back-home">← Back</button>
+          <h2 id="manual-heading">Enter Printed Bill Numbers</h2>
+        </div>
+
+        <form id="manual-bill-form" class="card" novalidate>
+          <div id="extract-flagged-banner" class="alert alert-warning hidden" role="alert">
+            <strong id="flagged-title">Please verify highlighted fields</strong>
+            <p id="flagged-detail"></p>
+          </div>
+
+          <div id="extract-ignored-note" class="alert alert-info hidden" role="status"></div>
+
+          <div id="manual-date-warning" class="alert alert-warning hidden" role="alert">
+            <strong id="manual-date-warning-title">Check bill dates</strong>
+            <p id="manual-date-warning-detail"></p>
+          </div>
+
+          <div id="manual-sanity-warning" class="alert alert-warning hidden" role="alert">
+            <strong id="manual-sanity-warning-title">Check bill values</strong>
+            <p id="manual-sanity-warning-detail"></p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="period-start" id="lbl-period-start">Billing Period Start *</label>
+              <input type="date" id="period-start" name="periodStart" required />
+            </div>
+            <div class="form-group">
+              <label for="period-end" id="lbl-period-end">Billing Period End *</label>
+              <input type="date" id="period-end" name="periodEnd" required />
+            </div>
+            <div class="form-group">
+              <label for="bill-date" id="lbl-bill-date">Bill Date</label>
+              <input type="date" id="bill-date" name="billDate" />
+            </div>
+            <div class="form-group">
+              <label for="due-date" id="lbl-due-date">Due Date</label>
+              <input type="date" id="due-date" name="dueDate" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="units-consumed" id="lbl-units">Units Consumed (kWh) *</label>
+              <input type="number" id="units-consumed" name="unitsConsumed" step="0.01" min="0" placeholder="e.g. 245" required />
+            </div>
+            <div class="form-group">
+              <label for="total-amount" id="lbl-total">Total Payable Amount (₹) *</label>
+              <input type="number" id="total-amount" name="totalAmountDue" step="0.01" min="0" placeholder="e.g. 1830" required />
+            </div>
+          </div>
+
+          <fieldset class="line-items-fieldset">
+            <legend id="lbl-line-items">Printed Line Items (Optional)</legend>
+            <p class="hint-text" id="line-items-hint">
+              Add charges printed on your bill (e.g. Energy Charges, Fixed Charges, Fuel Adjustment).
+            </p>
+            <div id="line-items-container"></div>
+
+            <div class="line-items-footer">
+              <button type="button" id="btn-add-line-item" class="btn btn-secondary">+ Add Line Item</button>
+              <div class="running-sum">
+                <span id="lbl-running-sum">Line Items Sum:</span>
+                <strong id="running-sum-value">₹0.00</strong>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-review-bill" class="btn btn-primary">Review & Confirm</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 3: REVIEW & CONFIRMATION -->
+      <section id="view-review" class="view" aria-labelledby="review-heading">
+        <div class="view-header">
+          <button type="button" class="btn btn-ghost btn-back" data-target="view-manual" id="btn-back-edit">← Edit</button>
+          <h2 id="review-heading">Confirm Your Bill Numbers</h2>
+        </div>
+
+        <div id="review-sum-warning" class="alert alert-warning hidden" role="alert">
+          <strong id="warning-title">Line item sum mismatch</strong>
+          <p id="warning-detail"></p>
+        </div>
+
+        <div id="review-date-warning" class="alert alert-warning hidden" role="alert">
+          <strong id="review-date-warning-title">Check bill dates</strong>
+          <p id="review-date-warning-detail"></p>
+        </div>
+
+        <div id="review-sanity-warning" class="alert alert-warning hidden" role="alert">
+          <strong id="review-sanity-warning-title">Check bill values</strong>
+          <p id="review-sanity-warning-detail"></p>
+        </div>
+
+        <div id="review-flagged-warning" class="alert alert-info hidden" role="status">
+          <strong id="review-flagged-title">Please verify highlighted fields</strong>
+          <p id="review-flagged-detail"></p>
+        </div>
+
+        <div class="card">
+          <dl class="review-list" id="review-summary-list"></dl>
+
+          <div id="review-line-items-block" class="hidden">
+            <h3 id="review-line-items-title">Line Items</h3>
+            <ul class="review-items-ul" id="review-line-items-list"></ul>
+          </div>
+
+          <div class="action-stack">
+            <button type="button" id="btn-confirm-submit" class="btn btn-primary">
+              Confirm & Explain Bill
+            </button>
+            <button type="button" id="btn-edit-again" class="btn btn-secondary">
+              Go Back and Edit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: EXPLANATION DASHBOARD -->
+      <section id="view-explain" class="view" aria-labelledby="explain-heading">
+        <div class="view-header">
+          <button type="button" class="btn btn-ghost btn-back" data-target="view-home" id="btn-explain-home">← Home</button>
+          <h2 id="explain-heading">Bill Explanation</h2>
+        </div>
+
+        <div id="sample-banner" class="alert alert-sample hidden">
+          <strong>SAMPLE DATA</strong> — <span id="sample-utility-label">Bharat Power Distribution Ltd. (Sample)</span>
+        </div>
+
+        <div class="metrics-grid" id="metrics-cards"></div>
+
+        <div id="largest-charge-card" class="card largest-charge-card">
+          <strong id="largest-charge-title">Largest Printed Charge</strong>
+          <p id="largest-charge-value" class="largest-charge-value"></p>
+        </div>
+
+        <div class="card explanation-card">
+          <h3 id="explanation-headline"></h3>
+          <ul id="explanation-points" class="explanation-points"></ul>
+        </div>
+
+        <div id="line-item-diffs-card" class="card hidden">
+          <h3 id="line-diff-heading">Line Item Comparison</h3>
+          <div class="table-wrap">
+            <table class="diff-table">
+              <thead>
+                <tr>
+                  <th id="th-label">Charge</th>
+                  <th id="th-prev">Previous (₹)</th>
+                  <th id="th-curr">Current (₹)</th>
+                  <th id="th-chg">Change (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="line-diff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="history-header">
+            <h3 id="history-heading">Household Bill History</h3>
+            <div class="history-actions">
+              <button type="button" id="btn-add-another" class="btn btn-secondary">+ Add Another Bill</button>
+              <button type="button" id="btn-delete-data" class="btn btn-danger-outline">Delete my data</button>
+            </div>
+          </div>
+          <div id="delete-confirm-box" class="alert alert-error delete-confirm-box hidden" role="alertdialog" aria-labelledby="delete-confirm-prompt">
+            <p id="delete-confirm-prompt">Delete all saved bills and history for this household?</p>
+            <div class="delete-confirm-actions">
+              <button type="button" id="btn-confirm-delete" class="btn btn-danger-outline">Yes, delete everything</button>
+              <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+          <div id="bill-history-list" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
